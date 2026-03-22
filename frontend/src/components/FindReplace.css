@@ -1,0 +1,165 @@
+.find-replace-container {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  width: 400px;
+  background-color: #1a1a1a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.find-replace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #333;
+}
+
+.find-replace-header h3 {
+  margin: 0;
+  color: #e0e0e0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.find-replace-header .close-button {
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.find-replace-header .close-button:hover {
+  color: #fff;
+}
+
+.find-replace-body {
+  padding: 16px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.find-input,
+.replace-input {
+  flex: 1;
+  padding: 8px 12px;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 14px;
+}
+
+.find-input:focus,
+.replace-input:focus {
+  outline: none;
+  border-color: #4ECDC4;
+}
+
+.match-counter {
+  color: #888;
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: right;
+}
+
+.options-row {
+  margin-bottom: 12px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e0e0e0;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.checkbox-label span {
+  cursor: pointer;
+}
+
+.buttons-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: #4ECDC4;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #3ab8af;
+}
+
+.btn-primary:disabled {
+  background-color: #2a4a48;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+  border: 1px solid #444;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #3a3a3a;
+  border-color: #555;
+}
+
+.btn-secondary:disabled {
+  background-color: #1a1a1a;
+  color: #555;
+  border-color: #333;
+  cursor: not-allowed;
+}
+
+.help-text {
+  color: #666;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.help-text small {
+  font-size: 11px;
+}

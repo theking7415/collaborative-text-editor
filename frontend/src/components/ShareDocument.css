@@ -1,0 +1,216 @@
+.share-document-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.share-document-modal {
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.share-document-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.share-document-header h2 {
+  margin: 0;
+  color: #e0e0e0;
+  font-size: 24px;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+}
+
+.close-button:hover {
+  color: #fff;
+}
+
+.share-document-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.share-form-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.share-form-section h3 {
+  color: #e0e0e0;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.share-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.share-form input[type="email"] {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 15px;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 14px;
+}
+
+.share-form input[type="email"]:focus {
+  outline: none;
+  border-color: #4ECDC4;
+}
+
+.share-form select {
+  padding: 10px 15px;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.share-form select:focus {
+  outline: none;
+  border-color: #4ECDC4;
+}
+
+.share-form button {
+  padding: 10px 20px;
+  background-color: #4ECDC4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.share-form button:hover:not(:disabled) {
+  background-color: #3ab8af;
+}
+
+.share-form button:disabled {
+  background-color: #666;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #ff6b6b;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.permissions-list-section h3 {
+  color: #e0e0e0;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.loading,
+.no-permissions {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+}
+
+.permissions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.permission-item {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.2s;
+}
+
+.permission-item:hover {
+  border-color: #666;
+}
+
+.permission-info {
+  flex: 1;
+}
+
+.permission-user-name {
+  color: #e0e0e0;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.permission-email {
+  color: #888;
+  font-size: 13px;
+}
+
+.permission-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.permission-level {
+  color: #4ECDC4;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.revoke-button {
+  padding: 6px 12px;
+  background-color: #3a3a3a;
+  color: #ff6b6b;
+  border: 1px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.revoke-button:hover {
+  background-color: #4a4a4a;
+  border-color: #ff6b6b;
+}

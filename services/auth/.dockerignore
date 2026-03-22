@@ -1,0 +1,14 @@
+# Location: collaborative-text-editor/services/auth/.dockerignore
+touch services/auth/.dockerignore
+
+Content:
+
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+README.md
+coverage
+.DS_Store
+*.log

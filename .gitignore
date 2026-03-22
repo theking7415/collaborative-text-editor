@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker volumes
+postgres_data/
+redis_data/
+pgadmin_data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build outputs
+dist/
+build/
+*/dist/
+*/build/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Package lock files
+# package-lock.json
+
+# Project documentation (sensitive)
+A4_MR_Stallions.pdf
+A5_MR_Stallions.pdf
+A6_MR_Stallions.pdf
+UML diagrams/
+
+# Reference code (not part of project)
+etherpad-lite-develop/
+claude.md

@@ -1,0 +1,247 @@
+# Define networks for service communication
+networks:
+  cte-network:
+    driver: bridge
+
+# Define volumes for data persistence
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+services:
+  # ==================== DATABASE SERVICES ====================
+  
+  # PostgreSQL Database
+  postgres:
+    image: postgres:14-alpine
+    container_name: cte-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cte_dev
+      POSTGRES_USER: dev_user
+      POSTGRES_PASSWORD: dev_password_123
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - cte-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dev_user -d cte_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache/Session Store
+  redis:
+    image: redis:7-alpine
+    container_name: cte-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - cte-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ==================== BACKEND SERVICES ====================
+  
+  # Authentication Service
+  auth-service:
+    build:
+      context: ./services/auth
+      dockerfile: Dockerfile
+    container_name: cte-auth-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      DATABASE_URL: postgresql://dev_user:dev_password_123@postgres:5432/cte_dev
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      JWT_EXPIRES_IN: 24h
+      AZURE_AD_CLIENT_ID: ${AZURE_AD_CLIENT_ID:-}
+      AZURE_AD_CLIENT_SECRET: ${AZURE_AD_CLIENT_SECRET:-}
+      AZURE_AD_TENANT_ID: ${AZURE_AD_TENANT_ID:-}
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./services/auth:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - cte-network
+    command: npm run dev
+
+  # Document Service
+  document-service:
+    build:
+      context: ./services/document
+      dockerfile: Dockerfile
+    container_name: cte-document-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3002
+      DATABASE_URL: postgresql://dev_user:dev_password_123@postgres:5432/cte_dev
+      REDIS_URL: redis://redis:6379
+      AUTH_SERVICE_URL: http://auth-service:3001
+      MAX_DOCUMENT_SIZE: 10485760  # 10MB
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./services/document:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+    networks:
+      - cte-network
+    command: npm run dev
+
+  # Sync Service (WebSocket for real-time collaboration)
+  sync-service:
+    build:
+      context: ./services/sync
+      dockerfile: Dockerfile
+    container_name: cte-sync-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3003
+      DATABASE_URL: postgresql://dev_user:dev_password_123@postgres:5432/cte_dev
+      REDIS_URL: redis://redis:6379
+      AUTH_SERVICE_URL: http://auth-service:3001
+      WS_PORT: 3003
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      CORS_ORIGIN: http://localhost:3000
+    ports:
+      - "3003:3003"
+    volumes:
+      - ./services/sync:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+    networks:
+      - cte-network
+    command: npm run dev
+
+  # Version Service
+  version-service:
+    build:
+      context: ./services/version
+      dockerfile: Dockerfile
+    container_name: cte-version-service
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3004
+      DATABASE_URL: postgresql://dev_user:dev_password_123@postgres:5432/cte_dev
+      REDIS_URL: redis://redis:6379
+      AUTH_SERVICE_URL: http://auth-service:3001
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      MAX_VERSIONS_PER_DOCUMENT: 20
+    ports:
+      - "3004:3004"
+    volumes:
+      - ./services/version:/app
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      document-service:
+        condition: service_started
+    networks:
+      - cte-network
+    command: npm run dev
+
+  # ==================== FRONTEND ====================
+
+  # React + Vite Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: cte-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      VITE_AUTH_SERVICE_URL: http://localhost:3001
+      VITE_DOCUMENT_SERVICE_URL: http://localhost:3002
+      VITE_SYNC_SERVICE_URL: http://localhost:3003
+      VITE_VERSION_SERVICE_URL: http://localhost:3004
+      VITE_WS_URL: ws://localhost:3003
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - auth-service
+      - document-service
+      - sync-service
+    networks:
+      - cte-network
+    stdin_open: true
+    tty: true
+    command: npm run dev -- --host 0.0.0.0
+
+  # ==================== OPTIONAL: DEVELOPMENT TOOLS ====================
+  
+  # pgAdmin - PostgreSQL Management Tool (Optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: cte-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@cte.local
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - ./pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - cte-network
+    profiles:
+      - tools
+
+  # Redis Commander - Redis Management Tool (Optional)
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: cte-redis-commander
+    restart: unless-stopped
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - cte-network
+    profiles:
+      - tools

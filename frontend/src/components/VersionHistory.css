@@ -1,0 +1,208 @@
+.version-history-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.version-history-modal {
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.version-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.version-history-header h2 {
+  margin: 0;
+  color: #e0e0e0;
+  font-size: 24px;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+}
+
+.close-button:hover {
+  color: #fff;
+}
+
+.version-history-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.create-version-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.create-version-section h3 {
+  color: #e0e0e0;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.create-version-form {
+  display: flex;
+  gap: 10px;
+}
+
+.create-version-form input {
+  flex: 1;
+  padding: 10px 15px;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 14px;
+}
+
+.create-version-form input:focus {
+  outline: none;
+  border-color: #4ECDC4;
+}
+
+.create-version-form button {
+  padding: 10px 20px;
+  background-color: #4ECDC4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.create-version-form button:hover:not(:disabled) {
+  background-color: #3ab8af;
+}
+
+.create-version-form button:disabled {
+  background-color: #666;
+  cursor: not-allowed;
+}
+
+.versions-list-section h3 {
+  color: #e0e0e0;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.loading,
+.error,
+.no-versions {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+}
+
+.error {
+  color: #ff6b6b;
+}
+
+.versions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.version-item {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.2s;
+}
+
+.version-item:hover {
+  border-color: #666;
+}
+
+.version-info {
+  flex: 1;
+}
+
+.version-number {
+  color: #4ECDC4;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.version-description {
+  color: #e0e0e0;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.version-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 12px;
+  color: #888;
+}
+
+.version-author::before {
+  content: '👤 ';
+}
+
+.version-date::before {
+  content: '🕒 ';
+}
+
+.version-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.restore-button {
+  padding: 8px 16px;
+  background-color: #3a3a3a;
+  color: #e0e0e0;
+  border: 1px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.restore-button:hover {
+  background-color: #4a4a4a;
+  border-color: #4ECDC4;
+  color: #4ECDC4;
+}

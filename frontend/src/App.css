@@ -1,0 +1,634 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: bold;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0a0a0a;
+  color: #e0e0e0;
+}
+
+/* Quill editor styles */
+.ql-container {
+  font-size: 16px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  height: calc(100% - 42px) !important;
+}
+
+.ql-editor {
+  min-height: 300px;
+  padding: 20px;
+  font-weight: normal;
+}
+
+.ql-toolbar {
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  background-color: #1a1a1a !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+/* Dark theme for Quill toolbar buttons */
+.ql-toolbar .ql-stroke {
+  stroke: #b0b0b0 !important;
+}
+
+.ql-toolbar .ql-fill {
+  fill: #b0b0b0 !important;
+}
+
+.ql-toolbar .ql-picker-label {
+  color: #b0b0b0 !important;
+}
+
+.ql-toolbar button:hover .ql-stroke,
+.ql-toolbar button.ql-active .ql-stroke {
+  stroke: #fff !important;
+}
+
+.ql-toolbar button:hover .ql-fill,
+.ql-toolbar button.ql-active .ql-fill {
+  fill: #fff !important;
+}
+
+/* Dark theme for Quill dropdowns */
+.ql-toolbar .ql-picker-options {
+  background-color: #1a1a1a !important;
+  border: 1px solid #333 !important;
+}
+
+.ql-toolbar .ql-picker-item {
+  color: #b0b0b0 !important;
+}
+
+.ql-toolbar .ql-picker-item:hover {
+  color: #fff !important;
+  background-color: #2a2a2a !important;
+}
+
+.ql-toolbar .ql-picker-item.ql-selected {
+  color: #4CAF50 !important;
+}
+
+/* Dark theme for Quill editor content */
+.ql-container {
+  background-color: #0a0a0a !important;
+  border-color: #333 !important;
+}
+
+.ql-editor {
+  color: #e0e0e0 !important;
+}
+
+.ql-editor.ql-blank::before {
+  color: #666 !important;
+}
+
+/* Quill toolbar button tooltips */
+.ql-toolbar button {
+  position: relative;
+}
+
+.ql-toolbar button::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #2a2a2a;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  margin-bottom: 5px;
+  z-index: 1000;
+}
+
+.ql-toolbar button:hover::after {
+  opacity: 1;
+}
+
+/* Quill built-in tooltips using aria-label */
+.ql-toolbar button[aria-label]::after {
+  content: attr(aria-label);
+}
+
+.ql-toolbar .ql-picker[aria-label]::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #2a2a2a;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  margin-bottom: 5px;
+  z-index: 1000;
+}
+
+.ql-toolbar .ql-picker:hover::after {
+  opacity: 1;
+}
+
+/* Font size picker labels */
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="8pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="8pt"]::before {
+  content: '8pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="9pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="9pt"]::before {
+  content: '9pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="10pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="10pt"]::before {
+  content: '10pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="11pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="11pt"]::before {
+  content: '11pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12pt"]::before {
+  content: '12pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14pt"]::before {
+  content: '14pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="16pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="16pt"]::before {
+  content: '16pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18pt"]::before {
+  content: '18pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="20pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="20pt"]::before {
+  content: '20pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="22pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="22pt"]::before {
+  content: '22pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="24pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="24pt"]::before {
+  content: '24pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="26pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="26pt"]::before {
+  content: '26pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="28pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="28pt"]::before {
+  content: '28pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="36pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="36pt"]::before {
+  content: '36pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="48pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="48pt"]::before {
+  content: '48pt' !important;
+}
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="72pt"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="72pt"]::before {
+  content: '72pt' !important;
+}
+
+/* Font family picker labels */
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before {
+  content: 'Arial' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="helvetica"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="helvetica"]::before {
+  content: 'Helvetica' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times-new-roman"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times-new-roman"]::before {
+  content: 'Times New Roman' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="courier-new"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="courier-new"]::before {
+  content: 'Courier New' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="georgia"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="georgia"]::before {
+  content: 'Georgia' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="verdana"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="verdana"]::before {
+  content: 'Verdana' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="comic-sans"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="comic-sans"]::before {
+  content: 'Comic Sans MS' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="impact"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="impact"]::before {
+  content: 'Impact' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="trebuchet"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="trebuchet"]::before {
+  content: 'Trebuchet MS' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="palatino"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="palatino"]::before {
+  content: 'Palatino' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="garamond"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="garamond"]::before {
+  content: 'Garamond' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="bookman"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="bookman"]::before {
+  content: 'Bookman' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="tahoma"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="tahoma"]::before {
+  content: 'Tahoma' !important;
+}
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="lucida"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="lucida"]::before {
+  content: 'Lucida' !important;
+}
+
+/* Apply actual fonts in the editor - using inline style attributes */
+.ql-editor .ql-font-arial,
+.ql-editor [style*="font-family: arial"] {
+  font-family: Arial, sans-serif !important;
+}
+.ql-editor .ql-font-helvetica,
+.ql-editor [style*="font-family: helvetica"] {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif !important;
+}
+.ql-editor .ql-font-times-new-roman,
+.ql-editor [style*="font-family: times-new-roman"] {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+.ql-editor .ql-font-courier-new,
+.ql-editor [style*="font-family: courier-new"] {
+  font-family: 'Courier New', Courier, monospace !important;
+}
+.ql-editor .ql-font-georgia,
+.ql-editor [style*="font-family: georgia"] {
+  font-family: Georgia, serif !important;
+}
+.ql-editor .ql-font-verdana,
+.ql-editor [style*="font-family: verdana"] {
+  font-family: Verdana, sans-serif !important;
+}
+.ql-editor .ql-font-comic-sans,
+.ql-editor [style*="font-family: comic-sans"] {
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive !important;
+}
+.ql-editor .ql-font-impact,
+.ql-editor [style*="font-family: impact"] {
+  font-family: Impact, 'Arial Black', sans-serif !important;
+}
+.ql-editor .ql-font-trebuchet,
+.ql-editor [style*="font-family: trebuchet"] {
+  font-family: 'Trebuchet MS', sans-serif !important;
+}
+.ql-editor .ql-font-palatino,
+.ql-editor [style*="font-family: palatino"] {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', serif !important;
+}
+.ql-editor .ql-font-garamond,
+.ql-editor [style*="font-family: garamond"] {
+  font-family: Garamond, 'Times New Roman', serif !important;
+}
+.ql-editor .ql-font-bookman,
+.ql-editor [style*="font-family: bookman"] {
+  font-family: 'Bookman Old Style', serif !important;
+}
+.ql-editor .ql-font-tahoma,
+.ql-editor [style*="font-family: tahoma"] {
+  font-family: Tahoma, Geneva, sans-serif !important;
+}
+.ql-editor .ql-font-lucida,
+.ql-editor [style*="font-family: lucida"] {
+  font-family: 'Lucida Sans Unicode', 'Lucida Grande', sans-serif !important;
+}
+
+/* Button styles */
+button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+button.delete-button {
+  background-color: #ff4444;
+}
+
+button.delete-button:hover:not(:disabled) {
+  background-color: #cc0000;
+}
+
+/* Input styles */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+/* Card styles */
+.document-card {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+  background: white;
+}
+
+.document-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Error message */
+.error-message {
+  color: #f44336;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+  background-color: #ffebee;
+}
+
+/* Loading spinner */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+/* ========================================
+   ACCESSIBILITY ENHANCEMENTS
+   ======================================== */
+
+/* Screen reader only class - visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip to main content link for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #4CAF50;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Enhanced focus indicators for keyboard navigation */
+*:focus {
+  outline: 3px solid #4CAF50 !important;
+  outline-offset: 2px !important;
+}
+
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus,
+[tabindex]:focus {
+  outline: 3px solid #4CAF50 !important;
+  outline-offset: 2px !important;
+}
+
+/* High contrast focus for dark backgrounds */
+.ql-toolbar button:focus {
+  outline: 3px solid #4CAF50 !important;
+  outline-offset: 2px !important;
+  background-color: #2a2a2a !important;
+}
+
+/* Improved color contrast for better readability */
+/* Ensure all text meets WCAG AA standards (4.5:1 contrast ratio) */
+
+/* Enhanced button contrast */
+button {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: 600;
+  min-height: 44px; /* Touch target size for mobile */
+  min-width: 44px;
+}
+
+button:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+button:focus:not(:disabled) {
+  background-color: #3d8b40;
+}
+
+/* Delete button with better contrast */
+button.delete-button,
+button[style*="background: #ff4444"],
+button[style*="background:#ff4444"] {
+  background-color: #d32f2f !important;
+}
+
+button.delete-button:hover:not(:disabled),
+button[style*="background: #ff4444"]:hover:not(:disabled),
+button[style*="background:#ff4444"]:hover:not(:disabled) {
+  background-color: #b71c1c !important;
+}
+
+/* Link contrast improvements */
+a {
+  color: #66BB6A;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #81C784;
+}
+
+a:focus {
+  color: #4CAF50;
+  outline: 3px solid #4CAF50;
+  outline-offset: 2px;
+}
+
+a:visited {
+  color: #9575CD;
+}
+
+/* Form input accessibility */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  min-height: 44px; /* Touch target size */
+  font-size: 16px; /* Prevents iOS zoom on focus */
+  border: 2px solid #666;
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+  border-color: #4CAF50;
+  border-width: 3px;
+}
+
+input[type="text"]:invalid,
+input[type="email"]:invalid,
+input[type="password"]:invalid {
+  border-color: #d32f2f;
+}
+
+/* Error messages with sufficient contrast */
+[role="alert"],
+.error-message {
+  color: #ffcdd2;
+  background-color: #b71c1c;
+  padding: 12px;
+  border-radius: 4px;
+  border-left: 4px solid #d32f2f;
+  font-weight: 600;
+}
+
+/* Loading states accessibility */
+[aria-busy="true"] {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Status messages for screen readers */
+[role="status"] {
+  font-size: 16px;
+  padding: 12px;
+  font-weight: 500;
+}
+
+/* Ensure sufficient spacing for touch targets */
+button + button {
+  margin-left: 8px;
+}
+
+/* Improved list accessibility */
+[role="list"] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+[role="listitem"] {
+  margin-bottom: 16px;
+}
+
+/* Time elements for better semantic meaning */
+time {
+  font-style: normal;
+  color: #b0b0b0;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  * {
+    border-color: currentColor !important;
+  }
+
+  button {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Print styles for accessibility */
+@media print {
+  .skip-link,
+  button,
+  nav {
+    display: none;
+  }
+
+  * {
+    background: white !important;
+    color: black !important;
+  }
+}
